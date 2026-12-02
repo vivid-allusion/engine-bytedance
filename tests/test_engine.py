@@ -82,6 +82,31 @@ def test_a_fatal_error_stops_the_batch(tmp_path, monkeypatch):
     assert len(results) == 1
 
 
+DOWNLOAD_403 = "failed to download the image from https://cdn.invalid/ref.png, http status 403 Forbidden"
+
+
+def _first_take_cannot_be_downloaded(tmp_path, monkeypatch, first):
+    client = FakeClient([first, {"data": [{"url": "https://cdn.invalid/out.png"}]}])
+    results = make_engine(tmp_path, monkeypatch, client).run([an_input(tmp_path), an_input(tmp_path)])
+    assert [r.status for r in results] == ["error", "ok"]
+    assert results[0].error_msg.startswith("BytePlus could not download a reference picture for this take")
+    assert "https://cdn.invalid/ref.png" in results[0].error_msg
+
+
+def test_a_reference_refused_at_submit_fails_that_take_only(tmp_path, monkeypatch):
+    _first_take_cannot_be_downloaded(tmp_path, monkeypatch, ProviderError(400, DOWNLOAD_403))
+
+
+def test_a_task_that_could_not_download_its_reference_fails_that_take_only(tmp_path, monkeypatch):
+    task = {"id": "task-1", "status": "failed", "error": {"message": DOWNLOAD_403}}
+    client = FakeClient([{"id": "task-1"}, task, {"id": "task-2"},
+                         {"id": "task-2", "status": "succeeded", "content": {"video_url": "https://cdn.invalid/o.mp4"}}])
+    engine = make_engine(tmp_path, monkeypatch, client, endpoint="dreamina-seedance-2-5-260628", media_type="video")
+    results = engine.run([an_input(tmp_path), an_input(tmp_path)])
+    assert [r.status for r in results] == ["error", "ok"]
+    assert results[0].error_msg.startswith("BytePlus could not download a reference picture for this take")
+
+
 def test_a_missing_key_is_a_preflight_error(tmp_path):
     engine = Engine({"endpoint": MODEL}, tmp_path)
     try:

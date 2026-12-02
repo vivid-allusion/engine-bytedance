@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import random
+import re
 import uuid
 import time
 import urllib.error
@@ -45,6 +46,14 @@ FATAL_TOKENS = (
 RETRYABLE_STATUSES = frozenset({408, 409, 425, 429, 500, 502, 503, 504})
 RETRYABLE_TOKENS = ("rate limit", "ratelimit", "throttl", "too many", "high demand",
                     "temporarily unavailable", "timeout", "timed out")
+
+
+#: BytePlus could not fetch an input the take named. Its message may carry the
+#: remote host's "403 Forbidden" or "not allowed", which is about that address,
+#: not about the account, so it must not read as fatal.
+_DOWNLOAD_FAILURE = re.compile(
+    r"\b(?:fail(?:ed|s)?|could ?n[o']t|can ?n[o']t|unable) to (?:download|fetch|retrieve)\b", re.I)
+_DOWNLOAD_KINDS = (("image", "picture"), ("video", "clip"), ("audio", "sound"))
 
 
 class ProviderError(RuntimeError):
@@ -91,12 +100,24 @@ def error_message(payload: dict) -> str:
     return ""
 
 
+def describe(exc: Exception) -> str:
+    """The take's error message, in plain words first when an input could not be fetched."""
+    text = str(exc)
+    if not _DOWNLOAD_FAILURE.search(text):
+        return text
+    lowered = text.lower()
+    kind = next((plain for word, plain in _DOWNLOAD_KINDS if word in lowered), "input")
+    return f"BytePlus could not download a reference {kind} for this take — {text}"
+
+
 def classify_error(exc: Exception) -> str:
     """``"fatal"``, ``"retryable"`` or ``"other"``.
 
     Fatal means the whole batch will fail the same way; retryable means waiting
     helps; other means this one input was wrong and the next may succeed.
     """
+    if _DOWNLOAD_FAILURE.search(str(exc)):
+        return "other"
     status = getattr(exc, "status", None) or getattr(exc, "status_code", None)
     if status in FATAL_STATUSES:
         return "fatal"

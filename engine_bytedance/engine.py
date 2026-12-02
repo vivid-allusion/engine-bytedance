@@ -177,9 +177,10 @@ class Engine:
                                 index=index, total=total, error=exc, task_id=task_id)]
 
         except Exception as exc:  # noqa: BLE001 - classified, then reported per file
-            self._emit(f"{prefix} Error: {exc}", level="error", current=current,
+            message = transport.describe(exc)
+            self._emit(f"{prefix} Error: {message}", level="error", current=current,
                        total=total, api_payload=api_payload)
-            output = self._error(item, expected, media_type, str(exc), api_payload=api_payload,
+            output = self._error(item, expected, media_type, message, api_payload=api_payload,
                                  index=index, total=total, error=exc, task_id=task_id)
             if transport.is_batch_fatal(exc):
                 self._emit(
