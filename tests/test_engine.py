@@ -107,6 +107,26 @@ def test_a_task_that_could_not_download_its_reference_fails_that_take_only(tmp_p
     assert results[0].error_msg.startswith("BytePlus could not download a reference picture for this take")
 
 
+def _failed_task_says(tmp_path, monkeypatch, message):
+    task = {"id": "task-1", "status": "failed", "error": {"message": message}}
+    client = FakeClient([{"id": "task-1"}, task])
+    engine = make_engine(tmp_path, monkeypatch, client, endpoint="dreamina-seedance-2-5-260628", media_type="video")
+    return engine.run([an_input(tmp_path)])[0].error_msg
+
+
+def test_a_task_that_could_not_download_its_sound_names_a_sound(tmp_path, monkeypatch):
+    msg = _failed_task_says(tmp_path, monkeypatch,
+                            "Failed to download audio url https://cdn.invalid/line.mp3: 403 Forbidden")
+    assert msg.startswith("BytePlus could not download a reference sound for this take")
+
+
+def test_a_bare_url_is_named_by_neither_the_job_nor_its_path(tmp_path, monkeypatch):
+    msg = _failed_task_says(tmp_path, monkeypatch,
+                            "Failed to download https://cdn.invalid/images/c.mp4: 403 Forbidden")
+    assert msg.startswith("BytePlus could not download a reference input for this take")
+    assert "https://cdn.invalid/images/c.mp4" in msg
+
+
 def test_a_missing_key_is_a_preflight_error(tmp_path):
     engine = Engine({"endpoint": MODEL}, tmp_path)
     try:

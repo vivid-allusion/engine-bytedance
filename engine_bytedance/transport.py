@@ -103,10 +103,13 @@ def error_message(payload: dict) -> str:
 def describe(exc: Exception) -> str:
     """The take's error message, in plain words first when an input could not be fetched."""
     text = str(exc)
-    if not _DOWNLOAD_FAILURE.search(text):
+    found = _DOWNLOAD_FAILURE.search(text)
+    if not found:
         return text
-    lowered = text.lower()
-    kind = next((plain for word, plain in _DOWNLOAD_KINDS if word in lowered), "input")
+    # The kind is named between the verb and the address; the "Video job" prefix
+    # and the URL's own path would otherwise mislead.
+    named = re.split(r"\w+://", text[found.end():], maxsplit=1)[0].lower()
+    kind = next((plain for word, plain in _DOWNLOAD_KINDS if word in named), "input")
     return f"BytePlus could not download a reference {kind} for this take — {text}"
 
 
