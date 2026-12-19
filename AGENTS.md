@@ -1,8 +1,8 @@
 # AGENTS.md — engine-bytedance
 
-Notes for anyone changing this Engine: the Helmer Engine for BytePlus ModelArk
-(Seedream images, Seedance video). The key is `ARK_API_KEY`. The Engine
-contract lives in helmer-transceiver at `docs/architecture/ENGINE_CONTRACT.md`.
+Notes for anyone changing this Engine: the host app's Engine for BytePlus ModelArk
+(Seedream images, Seedance video). The key is `ARK_API_KEY`. The Transceiver's
+engine contract is the spec it must follow.
 
 ## Shape
 
