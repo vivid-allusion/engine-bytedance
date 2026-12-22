@@ -3,8 +3,8 @@
 Every wire call the Engine makes goes through this module, so retry hints, the
 provider's error envelope and error classification live in one place.
 
-Standard library only: the skeleton carries no third-party runtime dependency,
-so a new engine can be adopted without adding a package to the fleet.
+Standard library plus certifi: HTTPS is verified against certifi's roots, since a
+fresh Windows system store lacks some.
 """
 
 from __future__ import annotations
@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import random
 import re
+import ssl
 import uuid
 import time
 import urllib.error
@@ -184,6 +185,11 @@ def request_with_retry(
     raise last_exc  # pragma: no cover - the loop returns or raises
 
 
+def _ssl_context() -> ssl.SSLContext:
+    import certifi
+    return ssl.create_default_context(cafile=certifi.where())
+
+
 class Client:
     """Minimal JSON client. One instance per batch."""
 
@@ -191,6 +197,7 @@ class Client:
                  timeout: float = DEFAULT_TIMEOUT):
         self.base_url = (base_url or DEFAULT_BASE_URL).rstrip("/")
         self.timeout = timeout
+        self._ssl = _ssl_context()
         self._headers = {
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
@@ -213,7 +220,7 @@ class Client:
 
     def _send(self, request) -> dict:
         try:
-            with urllib.request.urlopen(request, timeout=self.timeout) as response:
+            with urllib.request.urlopen(request, timeout=self.timeout, context=self._ssl) as response:
                 body = response.read().decode("utf-8", "replace")
         except urllib.error.HTTPError as exc:
             raise self._http_error(exc) from None
@@ -260,7 +267,7 @@ class Client:
         url = path if path.startswith("http") else f"{self.base_url}/{path.lstrip('/')}"
         request = urllib.request.Request(url, headers=self._headers, method=method.upper())
         try:
-            with urllib.request.urlopen(request, timeout=self.timeout) as response:
+            with urllib.request.urlopen(request, timeout=self.timeout, context=self._ssl) as response:
                 return response.read()
         except urllib.error.HTTPError as exc:
             raise self._http_error(exc) from None
@@ -275,7 +282,7 @@ class Client:
         """
         request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         try:
-            with urllib.request.urlopen(request, timeout=DOWNLOAD_TIMEOUT) as response:
+            with urllib.request.urlopen(request, timeout=DOWNLOAD_TIMEOUT, context=self._ssl) as response:
                 return response.read()
         except urllib.error.HTTPError as exc:
             raise ProviderError(exc.code, f"Download failed ({exc.code}) for {url}") from None
