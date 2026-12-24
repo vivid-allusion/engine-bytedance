@@ -23,13 +23,10 @@ the catalogue knows about.
 
 - **Seedance 2.0** takes `4k` (3840×2160 at 16:9, 10-bit, H.265/HEVC) on any
   activated account. BytePlus documents it.
-- **Seedance 2.5** takes `4k` only on the whitelist-only Premium model
-  (`dreamina-seedance-2-5-premium-260915`). The public reference stops at
-  1080p, and an account outside that program gets the request rejected — the
-  parameter note says so, so the option is never mistaken for a promise.
+- **Seedance 2.5** (`dreamina-seedance-2-5-260628`) takes `4k` on any activated
+  account, beside 480p, 720p and 1080p. BytePlus lists it, with a 4K price.
 - **Drafts** preview at 480p; finishing a draft sends `4k` when the profile asks
-  for it and `1080p` otherwise, which is the only value BytePlus accepts from a
-  non-Premium account.
+  for it and `1080p` otherwise.
 
 The quotes behind every claim are in
 `engine-bytedance-docs/_sources/2026-11-11/seedance-resolutions.md`.
