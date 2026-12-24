@@ -2,17 +2,15 @@
 
 Engine wrapper for **BytePlus ModelArk** — ByteDance's Seedream image models.
 
-**14 endpoints, from BytePlus's own documentation (captured 2026-11-04 and
-2026-11-07):** 6 image and 8 video.
+**11 endpoints, from BytePlus's own documentation (captured 2026-11-04 and
+2026-11-07):** 5 image and 6 video.
 
 Images: `dola-seedream-5-0-pro-260628`, `dola-seedream-5-0-flash-260915`,
-`seedream-5-0-260128`, `seedream-4-5-251128`, `seedream-4-0-250828`,
-`seedream-3-0`.
+`seedream-5-0-260128`, `seedream-4-5-251128`, `seedream-4-0-250828`.
 
 Video: `dreamina-seedance-2-5-260628`, `dreamina-seedance-2-0-260128`,
 `dreamina-seedance-2-0-fast-260128`, `dreamina-seedance-2-0-mini-260615`,
-`seedance-1-5-pro`, `seedance-1-0-pro`, `seedance-1-0-pro-fast`,
-`seedance-1-0-lite`. Dated model
+`seedance-1-0-pro`, `seedance-1-0-pro-fast`. Dated model
 ids on purpose: an alias that moves under the user is a catalogue that lies.
 
 Every endpoint is `experimental` until a real call proves it.

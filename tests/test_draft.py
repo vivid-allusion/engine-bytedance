@@ -28,9 +28,9 @@ def shot(tmp_path, prompt="a fox", **metadata):
     return InputFile(path=path, prompt=prompt, metadata=metadata)
 
 
-def test_draft_mode_only_on_two_models():
+def test_draft_mode_only_on_seedance_2_5():
     on = {s.model for s in load_catalog().specs() if s.draft_mode}
-    assert on == {V25, "seedance-1-5-pro"}
+    assert on == {V25}
 
 
 def test_draft_sends_480p_and_returns_ticket(tmp_path, monkeypatch):
@@ -46,7 +46,7 @@ def test_draft_sends_480p_and_returns_ticket(tmp_path, monkeypatch):
 def test_old_draft_expires_in_seven_days(tmp_path, monkeypatch):
     client = FakeClient(done("cgt-2", 1793000000))
     monkeypatch.setattr(FakeClient, "download", lambda self, url: MP4)
-    out = run(tmp_path, monkeypatch, client, "seedance-1-5-pro", shot(tmp_path), draft=True)
+    out = run(tmp_path, monkeypatch, client, V25, shot(tmp_path), draft=True)
     assert out.metadata["draft_task"]["expires_at"] == 1793000000 + 7 * 86400
 
 
