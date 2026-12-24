@@ -20,8 +20,21 @@ media_lists = ["image"]
 
 [params.size]
 label = "Size"
-type = "text"
+type = "select"
 default = "2K"
+options = [
+  { value = "1K", label = "1K" },
+  { value = "1.5K", label = "1.5K" },
+  { value = "2K", label = "2K" },
+  { value = "2048x2048", label = "1:1 square · 2048x2048" },
+  { value = "2368x1776", label = "4:3 landscape · 2368x1776" },
+  { value = "1776x2368", label = "3:4 portrait · 1776x2368" },
+  { value = "2816x1584", label = "16:9 landscape · 2816x1584" },
+  { value = "1584x2816", label = "9:16 portrait · 1584x2816" },
+  { value = "2496x1664", label = "3:2 landscape · 2496x1664" },
+  { value = "1664x2496", label = "2:3 portrait · 1664x2496" },
+  { value = "3136x1344", label = "21:9 landscape · 3136x1344" },
+]
 
 [params.response_format]
 label = "Response Format"
