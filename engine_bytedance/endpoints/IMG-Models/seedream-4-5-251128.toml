@@ -13,6 +13,8 @@ note = "unset — take the price from BytePlus own pricing page before shipping"
 [general]
 kind = "image"
 prompt = "required"
+image_url_param = "image"
+media_lists = ["image"]
 
 [params.size]
 label = "Size"
