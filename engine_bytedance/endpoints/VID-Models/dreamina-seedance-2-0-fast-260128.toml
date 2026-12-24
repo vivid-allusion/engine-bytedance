@@ -41,8 +41,12 @@ options = [
 
 [params.resolution]
 label = "Resolution"
-type = "text"
+type = "select"
 default = "720p"
+options = [
+  { value = "480p", label = "480p" },
+  { value = "720p", label = "720p" },
+]
 
 [params.watermark]
 label = "Watermark"
