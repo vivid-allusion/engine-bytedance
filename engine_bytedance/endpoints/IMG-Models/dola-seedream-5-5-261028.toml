@@ -10,7 +10,7 @@ description = "Seedream 5.5: Seedream image generation on BytePlus ModelArk."
 [pricing]
 currency = "USD"
 base_cost = 0.035
-note = "2K: BytePlus's price per picture up to 4.62 MP."
+note = "2K: BytePlus's price per picture up to 4.62 MP. Each reference picture sent in costs $0.008 on top of the $0.035, so a picture with ten of them costs $0.115."
 
 [general]
 kind = "image"
