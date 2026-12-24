@@ -1,6 +1,6 @@
 platform: bytedance
 media_type: video
-endpoint: seedance-1-0-pro
+endpoint: seedance-1-0-pro-250528
 description: Seedance 1.0 Pro
 pricing:
   currency: USD

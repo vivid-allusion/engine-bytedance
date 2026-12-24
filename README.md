@@ -11,7 +11,7 @@ Images: `dola-seedream-5-5-261028`, `dola-seedream-5-0-pro-260628`, `dola-seedre
 Video: `dreamina-seedance-2-6-261215`, `dreamina-seedance-2-6-flash-261215`,
 `dreamina-seedance-2-5-flash-261115`, `dreamina-seedance-2-5-260628`, `dreamina-seedance-2-0-260128`,
 `dreamina-seedance-2-0-fast-260128`, `dreamina-seedance-2-0-mini-260615`,
-`seedance-1-0-pro`, `seedance-1-0-pro-fast`. Dated model
+`seedance-1-0-pro-250528`, `seedance-1-0-pro-fast-251015`. Dated model
 ids on purpose: an alias that moves under the user is a catalogue that lies.
 
 Every endpoint is `experimental` until a real call proves it.
