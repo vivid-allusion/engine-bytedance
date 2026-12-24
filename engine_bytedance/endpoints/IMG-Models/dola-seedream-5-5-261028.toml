@@ -1,0 +1,36 @@
+id = "dola-seedream-5-5-261028"
+label = "Seedream 5.5"
+category = "IMG"
+platform = "bytedance"
+endpoint = "dola-seedream-5-5-261028"
+api_path = "images/generations"
+mode = "sync"
+description = "Seedream 5.5: Seedream image generation on BytePlus ModelArk."
+
+[pricing]
+currency = "USD"
+base_cost = 0.035
+note = "2K: BytePlus's price per picture up to 4.62 MP."
+
+[general]
+kind = "image"
+prompt = "required"
+
+[params.size]
+label = "Size"
+type = "text"
+default = "2K"
+
+[params.response_format]
+label = "Response Format"
+type = "select"
+default = "url"
+options = [
+  { value = "url", label = "url" },
+  { value = "b64_json", label = "b64_json" },
+]
+
+[params.watermark]
+label = "Watermark"
+type = "boolean"
+default = false

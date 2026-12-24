@@ -1,0 +1,62 @@
+id = "dreamina-seedance-2-6-flash-261215"
+label = "Seedance 2.6 Flash"
+category = "VID"
+platform = "bytedance"
+endpoint = "dreamina-seedance-2-6-flash-261215"
+api_path = "contents/generations/tasks"
+mode = "async"
+payload_style = "content_array"
+description = "Seedance 2.6 Flash: Seedance on BytePlus ModelArk. Prompt and any reference image ride in a content array."
+
+[pricing]
+currency = "USD"
+cost_per_second = 0.102
+note = "720p, 16:9, no video input: BytePlus's list price per second. engine_bytedance.pricing.estimate_cost prices a clip exactly."
+
+[general]
+kind = "video"
+draft_mode = false
+prompt = "required"
+image_url_param = "image_url"
+duration_param_name = "duration"
+
+[params.duration]
+label = "Duration"
+type = "integer"
+default = 5
+min = 4
+max = 30
+also = [-1]
+note = "-1 lets the model pick the length."
+
+[params.ratio]
+label = "Ratio"
+type = "select"
+default = "adaptive"
+options = [
+  { value = "adaptive", label = "adaptive" },
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "1:1", label = "1:1" },
+]
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "720p"
+options = [
+  { value = "480p", label = "480p" },
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+]
+
+[params.watermark]
+label = "Watermark"
+type = "boolean"
+default = false
+
+[params.generate_audio]
+label = "Generate Audio"
+type = "boolean"
+default = false
+note = "Off by default: a generated soundtrack can trip the provider's copyright filter and fail the whole job."
