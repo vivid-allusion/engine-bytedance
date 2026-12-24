@@ -159,3 +159,13 @@ def test_video_wraps_prompt_and_image_in_a_content_array(tmp_path, monkeypatch):
     assert {"type": "text", "text": "a fox in the snow"} in body["content"]
     assert {"type": "image_url", "image_url": {"url": "https://cdn.invalid/first.png"}} in body["content"]
     assert client.calls[-1]["path"] == "contents/generations/tasks/task-1"
+
+
+def test_seedream_5_5_sends_reference_pictures_as_a_list_in_image(tmp_path, monkeypatch):
+    client = FakeClient([{"data": [{"url": "https://cdn.invalid/out.png"}]}])
+    engine = make_engine(tmp_path, monkeypatch, client, endpoint="dola-seedream-5-5-261028")
+    item = an_input(tmp_path)
+    refs = ["https://cdn.invalid/a.png", "https://cdn.invalid/b.png"]
+    item.reference_urls = list(refs)
+    assert [r.status for r in engine.run([item])] == ["ok"]
+    assert client.calls[0]["payload"]["image"] == refs
