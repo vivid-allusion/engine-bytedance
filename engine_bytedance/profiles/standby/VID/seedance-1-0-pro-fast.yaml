@@ -2,6 +2,9 @@ platform: bytedance
 media_type: video
 endpoint: seedance-1-0-pro-fast
 description: Seedance 1.0 Pro Fast
+pricing:
+  currency: USD
+  cost_per_second: 0.02
 parameters:
   duration: 5
   ratio: "adaptive"

@@ -2,6 +2,9 @@ platform: bytedance
 media_type: image
 endpoint: seedream-5-0-260128
 description: Seedream 5.0
+pricing:
+  currency: USD
+  base_cost: 0.035
 parameters:
   # size:
   #   "2048x2048" (square)

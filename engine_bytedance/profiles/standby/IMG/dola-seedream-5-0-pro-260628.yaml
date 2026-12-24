@@ -2,6 +2,9 @@ platform: bytedance
 media_type: image
 endpoint: dola-seedream-5-0-pro-260628
 description: Seedream 5.0 Pro
+pricing:
+  currency: USD
+  base_cost: 0.09
 parameters:
   # size:
   #   "2048x2048" (square)

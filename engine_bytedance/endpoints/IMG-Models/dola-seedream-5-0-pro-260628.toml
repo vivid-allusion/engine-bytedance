@@ -8,7 +8,9 @@ mode = "sync"
 description = "Seedream 5.0 Pro: Seedream image generation on BytePlus ModelArk."
 
 [pricing]
-note = "unset — take the price from BytePlus own pricing page before shipping"
+currency = "USD"
+base_cost = 0.09
+note = "2K: BytePlus's price per picture."
 
 [general]
 kind = "image"

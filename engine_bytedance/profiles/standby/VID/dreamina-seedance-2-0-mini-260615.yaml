@@ -2,6 +2,9 @@ platform: bytedance
 media_type: video
 endpoint: dreamina-seedance-2-0-mini-260615
 description: Seedance 2.0 Mini
+pricing:
+  currency: USD
+  cost_per_second: 0.08
 parameters:
   duration: 5
   ratio: "adaptive"

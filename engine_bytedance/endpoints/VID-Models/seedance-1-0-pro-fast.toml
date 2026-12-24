@@ -9,7 +9,9 @@ payload_style = "content_array"
 description = "Seedance 1.0 Pro Fast: Seedance on BytePlus ModelArk. Prompt and any reference image ride in a content array."
 
 [pricing]
-note = "unset — take the price from BytePlus own pricing page before shipping"
+currency = "USD"
+cost_per_second = 0.02
+note = "720p: BytePlus's price per second of video."
 
 [general]
 kind = "video"

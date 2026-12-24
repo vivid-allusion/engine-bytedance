@@ -2,6 +2,9 @@ platform: bytedance
 media_type: video
 endpoint: dreamina-seedance-2-0-fast-260128
 description: Seedance 2.0 Fast
+pricing:
+  currency: USD
+  cost_per_second: 0.12
 parameters:
   duration: 5
   ratio: "adaptive"

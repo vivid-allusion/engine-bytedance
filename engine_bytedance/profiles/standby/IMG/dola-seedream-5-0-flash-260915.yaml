@@ -2,6 +2,9 @@ platform: bytedance
 media_type: image
 endpoint: dola-seedream-5-0-flash-260915
 description: Seedream 5.0 Flash
+pricing:
+  currency: USD
+  base_cost: 0.018
 parameters:
   # size:
   #   "2048x2048" (square)
