@@ -12,6 +12,12 @@ currency = "USD"
 base_cost = 0.04
 note = "2K: BytePlus's price per picture."
 
+[size_limits]
+min_pixels = 3686400
+max_pixels = 16777216
+min_aspect = 0.0625
+max_aspect = 16
+
 [general]
 kind = "image"
 prompt = "required"
@@ -25,14 +31,24 @@ default = "2K"
 options = [
   { value = "2K", label = "2K" },
   { value = "4K", label = "4K" },
-  { value = "2048x2048", label = "1:1 square · 2048x2048" },
-  { value = "2304x1728", label = "4:3 landscape · 2304x1728" },
-  { value = "1728x2304", label = "3:4 portrait · 1728x2304" },
-  { value = "2848x1600", label = "16:9 landscape · 2848x1600" },
-  { value = "1600x2848", label = "9:16 portrait · 1600x2848" },
-  { value = "2496x1664", label = "3:2 landscape · 2496x1664" },
-  { value = "1664x2496", label = "2:3 portrait · 1664x2496" },
-  { value = "3136x1344", label = "21:9 landscape · 3136x1344" },
+  { value = "2048x2048", label = "1:1 square · 2048x2048 · $0.04" },
+  { value = "4096x4096", label = "1:1 square · 4096x4096 · $0.04" },
+  { value = "2368x1776", label = "4:3 landscape · 2368x1776 · $0.04" },
+  { value = "4720x3536", label = "4:3 landscape · 4720x3536 · $0.04" },
+  { value = "1776x2368", label = "3:4 portrait · 1776x2368 · $0.04" },
+  { value = "3536x4720", label = "3:4 portrait · 3536x4720 · $0.04" },
+  { value = "2528x1680", label = "3:2 landscape · 2528x1680 · $0.04" },
+  { value = "4992x3328", label = "3:2 landscape · 4992x3328 · $0.04" },
+  { value = "1680x2512", label = "2:3 portrait · 1680x2512 · $0.04" },
+  { value = "3344x5008", label = "2:3 portrait · 3344x5008 · $0.04" },
+  { value = "2736x1536", label = "16:9 landscape · 2736x1536 · $0.04" },
+  { value = "5456x3072", label = "16:9 landscape · 5456x3072 · $0.04" },
+  { value = "1536x2736", label = "9:16 portrait · 1536x2736 · $0.04" },
+  { value = "3072x5456", label = "9:16 portrait · 3072x5456 · $0.04" },
+  { value = "3136x1344", label = "21:9 landscape · 3136x1344 · $0.04" },
+  { value = "6240x2672", label = "21:9 landscape · 6240x2672 · $0.04" },
+  { value = "1344x3136", label = "9:21 portrait · 1344x3136 · $0.04" },
+  { value = "2672x6240", label = "9:21 portrait · 2672x6240 · $0.04" },
 ]
 
 [params.response_format]

@@ -38,3 +38,20 @@ def test_seedance_2_5_offers_4k_as_a_resolution():
     assert resolution["type"] == "select"
     values = [option["value"] for option in resolution["options"]]
     assert values == ["480p", "720p", "1080p", "4k"]
+
+
+def test_size_menus_are_inside_limits_and_in_step_with_sizes_py():
+    import tomllib
+    from engine_bytedance.catalog import ENDPOINTS_DIR
+    from engine_bytedance.sizes import size_options
+
+    for toml_file in (ENDPOINTS_DIR / "IMG-Models").glob("*seedream*.toml"):
+        data = tomllib.loads(toml_file.read_text(encoding="utf-8"))
+        limits = data["size_limits"]
+        offered = data["params"]["size"]["options"]
+        assert offered == size_options(data), f"{toml_file.name}: run python3 -m engine_bytedance.sizes"
+        for option in offered:
+            if "x" in option["value"] and option["value"][0].isdigit() and "K" not in option["value"]:
+                w, h = map(int, option["value"].split("x"))
+                assert limits["min_pixels"] <= w * h <= limits["max_pixels"], (toml_file.name, option)
+                assert limits["min_aspect"] <= w / h <= limits["max_aspect"], (toml_file.name, option)

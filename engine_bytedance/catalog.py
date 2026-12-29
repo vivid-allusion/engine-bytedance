@@ -20,6 +20,8 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from .sizes import size_options
+
 try:
     import tomllib
 except ModuleNotFoundError:  # pragma: no cover - Python 3.10
@@ -101,6 +103,7 @@ class EndpointSpec:
     known: bool = True
     params: dict = field(default_factory=dict)
     status: str = "experimental"
+    size_limits: dict = field(default_factory=dict)
 
     @property
     def prompt_required(self) -> bool:
@@ -241,6 +244,9 @@ def _read_spec(path: Path, category: str) -> EndpointSpec | None:
     general = data.get("general") if isinstance(data.get("general"), dict) else {}
     model = str(data.get("endpoint") or data["id"])
     params = data.get("params") if isinstance(data.get("params"), dict) else {}
+    limits = data.get("size_limits") if isinstance(data.get("size_limits"), dict) else {}
+    if limits and isinstance(params.get("size"), dict):
+        params["size"]["options"] = size_options(data)
     return EndpointSpec(
         id=str(data["id"]),
         model=model,
@@ -260,4 +266,5 @@ def _read_spec(path: Path, category: str) -> EndpointSpec | None:
         prompt_mode=str(general.get("prompt") or "required"),
         draft_mode=bool(general.get("draft_mode", False)),
         params=params,
+        size_limits=limits,
     )

@@ -21,6 +21,7 @@ from typing import Any
 
 from .catalog import NON_PAYLOAD_KEYS, PROMPT_KEY, EndpointSpec
 from .datatypes import EngineError, InputFile
+from .sizes import check_size
 
 _TRUE = {"true", "yes", "1", "on"}
 _FALSE = {"false", "no", "0", "off"}
@@ -79,6 +80,8 @@ def build_input(
             )
             continue
         payload[key] = encode_param(key, value, spec)
+        if key == "size" and spec.size_limits:
+            check_size(value, spec.size_limits, spec.label or spec.model)
 
     if prompt and not spec.prompt_never:
         payload[PROMPT_KEY] = prompt
