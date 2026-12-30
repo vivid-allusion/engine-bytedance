@@ -1,0 +1,71 @@
+id = "seedream-5-0-lite-260128"
+label = "Seedream 5.0 Lite"
+category = "IMG"
+platform = "bytedance"
+endpoint = "seedream-5-0-lite-260128"
+api_path = "images/generations"
+mode = "sync"
+description = "Seedream 5.0 Lite: Seedream image generation on BytePlus ModelArk."
+
+[pricing]
+currency = "USD"
+base_cost = 0.035
+note = "2K: BytePlus's price per picture."
+
+[size_limits]
+min_pixels = 3686400
+max_pixels = 16777216
+min_aspect = 0.0625
+max_aspect = 16
+
+[general]
+kind = "image"
+prompt = "required"
+image_url_param = "image"
+media_lists = ["image"]
+
+[params.size]
+label = "Size"
+type = "select"
+default = "2K"
+options = [
+  { value = "2K", label = "2K" },
+  { value = "3K", label = "3K" },
+  { value = "2048x2048", label = "1:1 square · 2048x2048 · $0.035" },
+  { value = "4096x4096", label = "1:1 square · 4096x4096 · $0.035" },
+  { value = "2368x1776", label = "4:3 landscape · 2368x1776 · $0.035" },
+  { value = "4720x3536", label = "4:3 landscape · 4720x3536 · $0.035" },
+  { value = "1776x2368", label = "3:4 portrait · 1776x2368 · $0.035" },
+  { value = "3536x4720", label = "3:4 portrait · 3536x4720 · $0.035" },
+  { value = "2528x1680", label = "3:2 landscape · 2528x1680 · $0.035" },
+  { value = "4992x3328", label = "3:2 landscape · 4992x3328 · $0.035" },
+  { value = "1680x2512", label = "2:3 portrait · 1680x2512 · $0.035" },
+  { value = "3344x5008", label = "2:3 portrait · 3344x5008 · $0.035" },
+  { value = "2736x1536", label = "16:9 landscape · 2736x1536 · $0.035" },
+  { value = "5456x3072", label = "16:9 landscape · 5456x3072 · $0.035" },
+  { value = "1536x2736", label = "9:16 portrait · 1536x2736 · $0.035" },
+  { value = "3072x5456", label = "9:16 portrait · 3072x5456 · $0.035" },
+  { value = "3136x1344", label = "21:9 landscape · 3136x1344 · $0.035" },
+  { value = "6240x2672", label = "21:9 landscape · 6240x2672 · $0.035" },
+  { value = "1344x3136", label = "9:21 portrait · 1344x3136 · $0.035" },
+  { value = "2672x6240", label = "9:21 portrait · 2672x6240 · $0.035" },
+]
+
+[params.response_format]
+label = "Response Format"
+type = "select"
+default = "url"
+options = [
+  { value = "url", label = "url" },
+  { value = "b64_json", label = "b64_json" },
+]
+
+[params.seed]
+label = "Seed"
+type = "integer"
+default = -1
+
+[params.watermark]
+label = "Watermark"
+type = "boolean"
+default = false

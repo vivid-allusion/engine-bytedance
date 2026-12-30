@@ -2,11 +2,11 @@
 
 Engine wrapper for **BytePlus ModelArk** — ByteDance's Seedream image models.
 
-**15 endpoints, from BytePlus's own documentation (captured 2026-11-04 and
-2026-11-07):** 6 image and 9 video.
+**16 endpoints, from BytePlus's own documentation (captured 2026-11-04 and
+2026-11-07):** 7 image and 9 video.
 
 Images: `dola-seedream-5-5-261028`, `dola-seedream-5-0-pro-260628`, `dola-seedream-5-0-flash-260915`,
-`seedream-5-0-260128`, `seedream-4-5-251128`, `seedream-4-0-250828`.
+`seedream-5-0-260128`, `seedream-5-0-lite-260128`, `seedream-4-5-251128`, `seedream-4-0-250828`.
 
 Video: `dreamina-seedance-2-6-261215`, `dreamina-seedance-2-6-flash-261215`,
 `dreamina-seedance-2-5-flash-261115`, `dreamina-seedance-2-5-260628`, `dreamina-seedance-2-0-260128`,
@@ -30,6 +30,11 @@ the catalogue knows about.
 
 The quotes behind every claim are in
 `engine-bytedance-docs/_sources/2026-11-11/seedance-resolutions.md`.
+
+## Keeping the list current
+
+`python scripts/refresh_models.py [--docs FILE]` reads BytePlus's model list and adds, drops or
+updates (resolutions, clip lengths) the image and video models to match; labels, prices and notes are hand-made.
 
 ## Setup
 
